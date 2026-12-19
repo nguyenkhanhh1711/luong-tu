@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngữ Pháp Lượng Từ (Quantifiers) — Dusty Rose Space</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro, Oswald (condensed), Dancing Script (script accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            display: ['"Oswald"', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            mauveBg: '#6d444c',
+            mauveDark: '#543138',
+            roseCard: '#df7c8c',
+            roseCardAlt: '#d46e7f',
+            wineDeep: '#4b222c',
+            blushLight: '#fce6ea',
+            blushSoft: '#f8d5dc',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: linear-gradient(160deg, #6d444c 0%, #5e3840 45%, #543138 100%);
+      background-attachment: fixed;
+      color: #4b222c;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Claymorphism Folder-Tab Cards with Double Inner Border */
+    .rose-panel {
+      background: linear-gradient(145deg, #e58796 0%, #d46e7f 100%);
+      border-radius: 30px;
+      position: relative;
+      box-shadow:
+        12px 16px 32px rgba(42, 18, 24, 0.45),
+        -4px -4px 14px rgba(255, 200, 210, 0.16),
+        inset 0 2px 4px rgba(255, 224, 230, 0.45);
+      padding: 10px;
+    }
+
+    .rose-panel-inner {
+      border: 2px solid rgba(252, 230, 234, 0.65);
+      border-radius: 22px;
+      height: 100%;
+    }
+
+    /* Deep Wine Highlight Card */
+    .wine-panel {
+      background: linear-gradient(145deg, #562732 0%, #421b24 100%);
+      border-radius: 24px;
+      color: #fce6ea;
+      box-shadow:
+        inset 0 3px 10px rgba(20, 6, 10, 0.45),
+        0 6px 16px rgba(42, 18, 24, 0.35);
+      border: 1.5px solid rgba(248, 213, 220, 0.25);
+    }
+
+    /* Soft Blush Cream Explanation / Pill Box */
+    .blush-box {
+      background: linear-gradient(145deg, #fff0f3 0%, #f8d5dc 100%);
+      color: #4b222c;
+      border-radius: 22px;
+      box-shadow:
+        6px 8px 18px rgba(75, 34, 44, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Claymorphic Pill Button */
+    .pill-btn {
+      background: linear-gradient(145deg, #fce6ea 0%, #f4c6cf 100%);
+      color: #4b222c;
+      border-radius: 9999px;
+      box-shadow:
+        4px 6px 12px rgba(75, 34, 44, 0.32),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        6px 9px 16px rgba(75, 34, 44, 0.38),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .pill-btn-wine {
+      background: linear-gradient(145deg, #5d2b37 0%, #421c25 100%);
+      color: #fce6ea;
+      border-radius: 9999px;
+      box-shadow:
+        4px 6px 12px rgba(42, 18, 24, 0.42),
+        inset 0 1px 2px rgba(255, 224, 230, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pill-btn-wine:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Floating Square Icon Nav Buttons (matching reference image) */
+    .icon-nav-btn {
+      background: linear-gradient(145deg, #fce6ea 0%, #f1bec8 100%);
+      color: #4b222c;
+      border-radius: 16px;
+      box-shadow:
+        4px 6px 12px rgba(42, 18, 24, 0.38),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+    }
+
+    .icon-nav-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .icon-nav-btn.active {
+      background: linear-gradient(145deg, #5a2733 0%, #3d1720 100%);
+      color: #fce6ea;
+      border-color: #fce6ea;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Title Styling */
+    .hero-condensed {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #4b222c 0%, #7d2d45 55%, #d46e7f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 10px rgba(75, 34, 44, 0.28));
+    }
+
+    .hero-script {
+      font-family: 'Dancing Script', cursive;
+      color: #fce6ea;
+      text-shadow: 0 3px 0 #4b222c, 0 6px 16px rgba(75, 34, 44, 0.55);
+    }
+
+    /* 3D Floating animations for Space SVGs */
+    .float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .float-delayed {
+      animation: floatSlow 6.5s ease-in-out 1.4s infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    /* 3D Flashcard Flip */
+    .flashcard-scene {
+      perspective: 1100px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-scene.is-flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Fade in for tabs */
+    .fade-in {
+      animation: fadeIn 0.32s ease both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle star background */
+    .stars-bg {
+      background-image:
+        radial-gradient(2px 2px at 18% 22%, rgba(252, 230, 234, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 74% 12%, rgba(252, 230, 234, 0.45), transparent),
+        radial-gradient(2px 2px at 88% 46%, rgba(252, 230, 234, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 32% 78%, rgba(252, 230, 234, 0.4), transparent),
+        radial-gradient(2px 2px at 62% 88%, rgba(252, 230, 234, 0.35), transparent);
+    }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="stars-bg antialiased selection:bg-wineDeep selection:text-blushLight">
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+
+    <!-- ==================== TOP SEARCH BAR & SOUND TOGGLE ==================== -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex-1 min-w-[220px] max-w-lg relative">
+        <div class="rose-panel !p-1 !rounded-full">
+          <div class="flex items-center gap-2 rounded-full border border-blushLight/70 bg-roseCard/60 px-4 py-1.5">
+            <svg class="w-4 h-4 text-blushLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="search-input" type="text" placeholder="Tìm lượng từ (VD: many, few, some, each...)" class="w-full bg-transparent text-sm text-blushLight placeholder:text-blushLight/80 focus:outline-none font-medium" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="sound-toggle" type="button" class="pill-btn px-4 py-2 text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer" title="Bật/Tắt âm thanh">
+          <svg id="sound-on-icon" class="w-4 h-4 text-wineDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="sound-off-icon" class="w-4 h-4 text-rose-700 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span id="sound-label">Âm thanh: Bật</span>
+        </button>
+
+        <!-- Small emblem badge like top right of reference -->
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-roseCard to-roseCardAlt shadow-lg border border-blushLight/60 flex items-center justify-center text-blushLight font-extrabold text-sm">
+          QT
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HERO SECTION (FOLDER-TAB STYLE) ==================== -->
+    <header class="rose-panel">
+      <!-- Floating Cute 3D Astronaut SVG top-right -->
+      <svg class="hidden sm:block w-24 h-24 md:w-28 md:h-28 absolute -top-7 -right-4 z-20 float-slow drop-shadow-xl pointer-events-none" viewBox="0 0 120 120" aria-hidden="true">
+        <g transform="translate(8,8)">
+          <!-- Backpack -->
+          <rect x="26" y="42" width="46" height="44" rx="14" fill="#d8ccd0" />
+          <!-- Legs -->
+          <rect x="32" y="76" width="16" height="24" rx="8" fill="#f5eef0" />
+          <rect x="54" y="74" width="16" height="24" rx="8" fill="#e8dfe2" />
+          <rect x="31" y="92" width="18" height="9" rx="4.5" fill="#7c5660" />
+          <rect x="53" y="90" width="18" height="9" rx="4.5" fill="#7c5660" />
+          <!-- Body -->
+          <rect x="28" y="46" width="46" height="36" rx="16" fill="#fff7f9" />
+          <!-- Arms -->
+          <rect x="14" y="46" width="18" height="12" rx="6" transform="rotate(-28 14 46)" fill="#fff7f9" />
+          <rect x="68" y="50" width="18" height="12" rx="6" transform="rotate(24 68 50)" fill="#f0e4e7" />
+          <!-- Helmet -->
+          <circle cx="52" cy="30" r="24" fill="#fff7f9" />
+          <!-- Visor -->
+          <ellipse cx="52" cy="30" rx="16" ry="13" fill="#2d1920" />
+          <ellipse cx="46" cy="25" rx="6" ry="3.5" fill="#fce6ea" opacity="0.65" transform="rotate(-20 46 25)" />
+          <!-- Chest badge -->
+          <rect x="42" y="57" width="18" height="12" rx="4" fill="#df7c8c" />
+          <circle cx="47" cy="63" r="2" fill="#fce6ea" />
+          <circle cx="55" cy="63" r="2" fill="#4b222c" />
+        </g>
+      </svg>
+
+      <div class="rose-panel-inner p-5 sm:p-8 md:p-9 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <!-- Left Hero Title (Condensed + Script like reference "TENTANG Galaksi") -->
+        <div class="md:col-span-7 text-center md:text-left relative">
+          <div class="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-wineDeep/80 mb-1">
+            Chuyên đề Ngữ pháp · Space Edition
+          </div>
+          <div class="relative inline-block">
+            <h1 class="hero-condensed text-5xl sm:text-6xl md:text-7xl font-bold uppercase leading-none select-none">
+              NGỮ PHÁP
+            </h1>
+            <div class="hero-script text-4xl sm:text-5xl md:text-6xl -mt-7 sm:-mt-8 md:-mt-9 ml-2 sm:ml-6 transform -rotate-2">
+              Lượng Từ
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-wineDeep/90 mt-3 max-w-md mx-auto md:mx-0">
+            Khám phá <strong>Quantifiers</strong> qua hình minh họa trực quan, 18 thẻ Flashcard 3D, bài tập phân nhóm và 50 câu trắc nghiệm có giải thích tức thì.
+          </p>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button data-goto="flashcards" class="pill-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wide cursor-pointer">
+              Học Flashcard
+            </button>
+            <button data-goto="quiz" class="pill-btn-wine px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wide cursor-pointer">
+              Làm 50 câu trắc nghiệm
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Wine Highlight Panel (matching reference "GALAKSI ADALAH ...") -->
+        <div class="md:col-span-5 wine-panel p-5 sm:p-6 space-y-2.5">
+          <h2 class="text-base sm:text-lg font-extrabold tracking-wide uppercase text-blushLight">
+            Lượng từ là gì ...
+          </h2>
+          <p class="text-xs sm:text-sm text-blushSoft/90 leading-relaxed">
+            <strong>Lượng từ (Quantifiers)</strong> là từ hoặc cụm từ đứng trước danh từ để cho biết <em>số lượng</em> (nhiều, ít, một vài, tất cả, không có). Dùng đúng lượng từ phụ thuộc vào việc danh từ đó <strong>đếm được</strong> hay <strong>không đếm được</strong>.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2 text-[11px] font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-roseCard/30 border border-blushLight/30 text-blushLight" id="hero-stat-fc">Flashcard: 0/18</span>
+            <span class="px-2.5 py-1 rounded-full bg-roseCard/30 border border-blushLight/30 text-blushLight" id="hero-stat-sort">Phân nhóm: 0/16</span>
+            <span class="px-2.5 py-1 rounded-full bg-roseCard/30 border border-blushLight/30 text-blushLight" id="hero-stat-quiz">Trắc nghiệm: 0/50</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== FLOATING SQUARE ICON NAVIGATION BAR ==================== -->
+    <nav class="sticky top-3 z-30 flex justify-center">
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 bg-mauveDark/85 backdrop-blur-md px-3.5 py-2.5 rounded-3xl border border-blushLight/25 shadow-xl">
+        <button data-tab="home" class="icon-nav-btn active px-3.5 py-2.5 flex flex-col sm:flex-row items-center gap-1.5 text-xs font-bold cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+          <span>Trang chủ</span>
+        </button>
+        <button data-tab="theory" class="icon-nav-btn px-3.5 py-2.5 flex flex-col sm:flex-row items-center gap-1.5 text-xs font-bold cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h6v18H6a2 2 0 0 1-2-2V5zm10-2h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4V3z"/></svg>
+          <span>Lý thuyết</span>
+        </button>
+        <button data-tab="flashcards" class="icon-nav-btn px-3.5 py-2.5 flex flex-col sm:flex-row items-center gap-1.5 text-xs font-bold cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm16 3v9a2 2 0 0 1-2 2H9v2h9a4 4 0 0 0 4-4V9h-2z"/></svg>
+          <span>Flashcard</span>
+        </button>
+        <button data-tab="sort" class="icon-nav-btn px-3.5 py-2.5 flex flex-col sm:flex-row items-center gap-1.5 text-xs font-bold cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h8v6H3V5zm10 0h8v6h-8V5zM3 13h8v6H3v-6zm10 0h8v6h-8v-6z"/></svg>
+          <span>Phân nhóm</span>
+        </button>
+        <button data-tab="quiz" class="icon-nav-btn px-3.5 py-2.5 flex flex-col sm:flex-row items-center gap-1.5 text-xs font-bold cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2l-3.8-3.8 1.4-1.4 2.4 2.4 5.4-5.4 1.4 1.4-6.8 6.8z"/></svg>
+          <span>50 Câu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4">
+      <div id="toast-msg" class="pill-btn-wine px-5 py-2.5 text-xs sm:text-sm font-bold border border-blushLight/50 shadow-2xl">Thông báo</div>
+    </div>
+
+    <!-- ==================== TAB: TRANG CHỦ ==================== -->
+    <section id="tab-home" class="tab-panel fade-in space-y-6">
+      <!-- Main Visual Knowledge Panel styled like reference middle card -->
+      <div class="rose-panel">
+        <!-- Ringed Planet SVG top-left -->
+        <svg class="hidden sm:block w-24 h-20 absolute -top-8 -left-4 z-20 float-delayed drop-shadow-lg pointer-events-none" viewBox="0 0 120 90" aria-hidden="true">
+          <ellipse cx="60" cy="48" rx="52" ry="14" fill="none" stroke="#fce6ea" stroke-width="6" opacity="0.85" transform="rotate(-14 60 48)" />
+          <circle cx="60" cy="45" r="26" fill="#e6d5d9" />
+          <path d="M36 45 A26 26 0 0 0 84 45 A24 20 0 0 1 36 45 Z" fill="#b898a1" opacity="0.55" />
+          <path d="M10 60 Q60 72 110 38" fill="none" stroke="#fce6ea" stroke-width="6" stroke-linecap="round" transform="rotate(-14 60 48)" opacity="0.95" />
+        </svg>
+
+        <!-- Mini Rocket SVG bottom-right -->
+        <svg class="hidden sm:block w-16 h-20 absolute -bottom-5 -right-2 z-20 float-slow drop-shadow-lg pointer-events-none" viewBox="0 0 80 100" aria-hidden="true">
+          <path d="M40 8 C54 24 58 46 56 66 L24 66 C22 46 26 24 40 8 Z" fill="#f5eef0" />
+          <path d="M40 8 C47 16 51 25 53 34 L27 34 C29 25 33 16 40 8 Z" fill="#d46e7f" />
+          <circle cx="40" cy="45" r="8" fill="#4b222c" stroke="#fce6ea" stroke-width="2.5" />
+          <path d="M24 54 L12 68 L24 66 Z" fill="#c9b4ba" />
+          <path d="M56 54 L68 68 L56 66 Z" fill="#c9b4ba" />
+          <ellipse cx="40" cy="76" rx="14" ry="8" fill="#fce6ea" opacity="0.7" />
+          <ellipse cx="40" cy="84" rx="9" ry="6" fill="#fce6ea" opacity="0.45" />
+        </svg>
+
+        <div class="rose-panel-inner p-5 sm:p-7 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-4 py-1 rounded-full border border-blushLight/70 text-[11px] font-bold uppercase tracking-widest text-blushLight">
+              Hình minh họa kiến thức trực quan
+            </span>
+          </div>
+
+          <!-- Diagram 1: Countable vs Uncountable Balance -->
+          <div class="blush-box p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-extrabold text-wineDeep mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-wineDeep text-blushLight inline-flex items-center justify-center text-xs">1</span>
+              So sánh Danh từ Đếm được vs Không đếm được
+            </h3>
+            <svg viewBox="0 0 760 210" class="w-full h-auto block" role="img" aria-label="Sơ đồ so sánh danh từ đếm được và không đếm được">
+              <!-- Countable side -->
+              <rect x="18" y="20" width="320" height="166" rx="22" fill="#fce6ea" stroke="#d46e7f" stroke-width="2.5" />
+              <text x="178" y="50" text-anchor="middle" fill="#4b222c" font-size="14" font-weight="800">ĐẾM ĐƯỢC (COUNTABLE)</text>
+              <text x="178" y="70" text-anchor="middle" fill="#7d4a54" font-size="11.5">Tách rời từng đơn vị: táo, sách, ngôi sao</text>
+              <!-- Stars / Apples -->
+              <circle cx="95" cy="112" r="18" fill="#d46e7f" />
+              <path d="M95 94 Q99 86 104 88" fill="none" stroke="#4b222c" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="152" cy="112" r="18" fill="#df7c8c" />
+              <path d="M152 94 Q156 86 161 88" fill="none" stroke="#4b222c" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="209" cy="112" r="18" fill="#d46e7f" />
+              <path d="M209 94 Q213 86 218 88" fill="none" stroke="#4b222c" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="266" cy="112" r="18" fill="#df7c8c" />
+              <path d="M266 94 Q270 86 275 88" fill="none" stroke="#4b222c" stroke-width="2.5" stroke-linecap="round" />
+              <text x="178" y="160" text-anchor="middle" fill="#4b222c" font-size="12" font-weight="700">many · few · a few · several · a number of</text>
+
+              <!-- VS badge -->
+              <circle cx="380" cy="103" r="24" fill="#4b222c" />
+              <text x="380" y="109" text-anchor="middle" fill="#fce6ea" font-size="14" font-weight="800">VS</text>
+
+              <!-- Uncountable side -->
+              <rect x="422" y="20" width="320" height="166" rx="22" fill="#4b222c" stroke="#fce6ea" stroke-width="2" />
+              <text x="582" y="50" text-anchor="middle" fill="#fce6ea" font-size="14" font-weight="800">KHÔNG ĐẾM ĐƯỢC (UNCOUNTABLE)</text>
+              <text x="582" y="70" text-anchor="middle" fill="#f8d5dc" font-size="11.5">Dạng khối / lỏng / trừu tượng: nước, bụi sao, tiền</text>
+              <!-- Nebula / Water wave -->
+              <path d="M472 122 C505 92 545 138 582 108 C618 78 656 128 692 104 L692 132 C652 142 512 142 472 132 Z" fill="#df7c8c" opacity="0.85" />
+              <circle cx="515" cy="96" r="4" fill="#fce6ea" opacity="0.8" />
+              <circle cx="628" cy="92" r="3" fill="#fce6ea" opacity="0.7" />
+              <circle cx="578" cy="90" r="2.5" fill="#fce6ea" opacity="0.9" />
+              <text x="582" y="160" text-anchor="middle" fill="#fce6ea" font-size="12" font-weight="700">much · little · a little · an amount of</text>
+            </svg>
+          </div>
+
+          <!-- Diagram 2: Quantity Scale Spectrum -->
+          <div class="blush-box p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-extrabold text-wineDeep mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-wineDeep text-blushLight inline-flex items-center justify-center text-xs">2</span>
+              Thang đo mức độ số lượng (từ 0% → 100%)
+            </h3>
+            <div class="space-y-3">
+              <div class="h-4 w-full rounded-full overflow-hidden flex shadow-inner bg-wineDeep/15">
+                <div class="h-full bg-[#4b222c]" style="width: 10%;" title="0%"></div>
+                <div class="h-full bg-[#80394a]" style="width: 16%;" title="Rất ít"></div>
+                <div class="h-full bg-[#b8586c]" style="width: 18%;" title="Một ít đủ dùng"></div>
+                <div class="h-full bg-[#df7c8c]" style="width: 18%;" title="Một vài"></div>
+                <div class="h-full bg-[#eb9fae]" style="width: 22%;" title="Nhiều"></div>
+                <div class="h-full bg-[#f8d5dc] border-l border-wineDeep/20" style="width: 16%;" title="Tất cả"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center text-xs">
+                <div class="rounded-xl bg-wineDeep text-blushLight p-2">
+                  <div class="font-extrabold">0%</div>
+                  <div class="opacity-90">no / none</div>
+                </div>
+                <div class="rounded-xl bg-[#80394a] text-blushLight p-2">
+                  <div class="font-extrabold">Rất ít (-)</div>
+                  <div class="opacity-90">few / little</div>
+                </div>
+                <div class="rounded-xl bg-[#b8586c] text-blushLight p-2">
+                  <div class="font-extrabold">Một ít (+)</div>
+                  <div class="opacity-90">a few / a little</div>
+                </div>
+                <div class="rounded-xl bg-[#df7c8c] text-wineDeep p-2 font-semibold">
+                  <div class="font-extrabold">Một vài</div>
+                  <div>some / several</div>
+                </div>
+                <div class="rounded-xl bg-[#f1bec8] text-wineDeep p-2 font-semibold">
+                  <div class="font-extrabold">Nhiều</div>
+                  <div>many / much / a lot of</div>
+                </div>
+                <div class="rounded-xl bg-white text-wineDeep border border-roseCard p-2 font-semibold">
+                  <div class="font-extrabold">100%</div>
+                  <div>all / every / each</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two offset callout cards matching reference layout -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="blush-box p-5 flex flex-col justify-between gap-3">
+              <p class="text-xs sm:text-sm leading-relaxed">
+                <strong>Sẵn sàng lật thẻ ghi nhớ?</strong> Khám phá <strong>18 thẻ Flashcard 3D</strong> phân loại rõ ràng lượng từ nào đi với danh từ đếm được số nhiều, không đếm được, số ít hay cả hai.
+              </p>
+              <button data-goto="flashcards" class="pill-btn-wine px-4 py-2 text-xs font-bold w-fit flex items-center gap-1.5 cursor-pointer">
+                <span>→ Mở Flashcard</span>
+              </button>
+            </div>
+
+            <div class="wine-panel p-5 flex flex-col justify-between gap-3">
+              <p class="text-xs sm:text-sm leading-relaxed text-blushSoft/95">
+                <strong>Thử thách thực chiến!</strong> Chinh phục <strong>bài tập phân nhóm 16 lượng từ</strong> và <strong>50 câu trắc nghiệm</strong> có chấm điểm, âm thanh và giải thích chi tiết ngay tại chỗ.
+              </p>
+              <button data-goto="quiz" class="pill-btn px-4 py-2 text-xs font-bold w-fit flex items-center gap-1.5 cursor-pointer">
+                <span>→ Làm 50 câu ngay</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: LÝ THUYẾT ==================== -->
+    <section id="tab-theory" class="tab-panel hidden fade-in space-y-6">
+      <div class="rose-panel">
+        <div class="rose-panel-inner p-5 sm:p-8 space-y-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-blushLight">1. Tại sao tiếng Anh lại chia nhiều lượng từ?</h2>
+            <p class="text-sm text-blushLight/90 mt-1">Cách dùng lượng từ bị chi phối bởi 3 nguyên tắc cốt lõi:</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="blush-box p-4 space-y-1.5">
+              <div class="text-sm font-extrabold text-wineDeep">① Bản chất đếm được</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Phân biệt rạch ròi giữa thứ tách rời thành đơn vị (<em>books, apples, students</em>) và dạng khối/lỏng/trừu tượng (<em>water, money, information, advice</em>).
+              </p>
+            </div>
+            <div class="blush-box p-4 space-y-1.5">
+              <div class="text-sm font-extrabold text-wineDeep">② Thái độ &amp; sắc thái</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                Một lượng nhỏ có thể mang sắc thái tích cực (<em>a few, a little</em> = đủ dùng) hoặc tiêu cực (<em>few, little</em> = hầu như không đủ).
+              </p>
+            </div>
+            <div class="blush-box p-4 space-y-1.5">
+              <div class="text-sm font-extrabold text-wineDeep">③ Loại câu giao tiếp</div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                <em>Some</em> dùng trong câu khẳng định, lời mời lịch sự. <em>Any</em> dùng trong câu phủ định và nghi vấn.
+              </p>
+            </div>
+          </div>
+
+          <!-- Reference Table -->
+          <div class="wine-panel p-4 sm:p-6 overflow-x-auto">
+            <h3 class="text-base sm:text-lg font-extrabold text-blushLight mb-3">2. Bảng tra cứu lượng từ theo loại danh từ</h3>
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[580px]">
+              <thead>
+                <tr class="border-b border-blushLight/30 text-blushLight">
+                  <th class="py-2.5 pr-4 font-bold">Nhóm danh từ</th>
+                  <th class="py-2.5 pr-4 font-bold">Lượng từ tiêu biểu</th>
+                  <th class="py-2.5 font-bold">Ví dụ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-blushLight/15 text-blushSoft/90">
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-blushLight">Chỉ + Đếm được số nhiều</td>
+                  <td class="py-3 pr-4">many, few, a few, several, a number of, the number of, both</td>
+                  <td class="py-3">many books, a few friends, both students</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-blushLight">Chỉ + Không đếm được</td>
+                  <td class="py-3 pr-4">much, little, a little, a great deal of, a large amount of, a bit of</td>
+                  <td class="py-3">much water, a little sugar, a bit of help</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-blushLight">Chỉ + Đếm được số ít</td>
+                  <td class="py-3 pr-4">each, every, another, either, neither</td>
+                  <td class="py-3">each student, every morning, another cup</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-bold text-blushLight">+ Cả hai loại danh từ</td>
+                  <td class="py-3 pr-4">some, any, a lot of, lots of, plenty of, most, all, no, none of, enough</td>
+                  <td class="py-3">a lot of milk / friends; enough time / chairs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Confusing pairs & tips -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="blush-box p-5 space-y-2.5">
+              <h3 class="text-base font-extrabold text-wineDeep">3. Các cặp lượng từ dễ nhầm lẫn</h3>
+              <ul class="text-xs sm:text-sm space-y-2 list-disc pl-4 leading-relaxed">
+                <li><strong>a few / a little (+)</strong>: có một ít, đủ dùng.<br><strong>few / little (-)</strong>: rất ít, hầu như không có.</li>
+                <li><strong>some vs any</strong>: <em>some</em> dùng khẳng định &amp; lời mời; <em>any</em> dùng phủ định, nghi vấn hoặc nghĩa “bất kỳ”.</li>
+                <li><strong>each vs every</strong>: đều + N số ít. <em>Each</em> nhấn mạnh cá thể (≥ 2); <em>Every</em> nhấn mạnh cả nhóm (≥ 3).</li>
+                <li><strong>a number of + V số nhiều</strong> vs <strong>the number of + V số ít</strong>.</li>
+              </ul>
+            </div>
+            <div class="blush-box p-5 space-y-2.5">
+              <h3 class="text-base font-extrabold text-wineDeep">4. Mẹo ghi nhớ nhanh</h3>
+              <ul class="text-xs sm:text-sm space-y-2 list-disc pl-4 leading-relaxed">
+                <li><strong>“Có A là An tâm (đủ dùng), Không A là Ái ngại (thiếu).”</strong></li>
+                <li><strong>M-U-C-H &amp; A-M-O-U-N-T</strong> có chữ <strong>U</strong> (Uncountable → không đếm được).</li>
+                <li>Danh từ luôn <strong>không đếm được</strong> hay bẫy: <em>information, advice, news, furniture, luggage, money, traffic, homework, equipment</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: FLASHCARD (18 THẺ 3D) ==================== -->
+    <section id="tab-flashcards" class="tab-panel hidden fade-in space-y-5">
+      <div class="rose-panel">
+        <div class="rose-panel-inner p-5 sm:p-7 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-blushLight">Flashcard Lượng Từ (18 thẻ 3D)</h2>
+              <p class="text-xs sm:text-sm text-blushLight/90">Chạm vào thẻ để lật mặt sau xem loại danh từ, cấu trúc, ví dụ và lưu ý.</p>
+            </div>
+            <div class="wine-panel px-4 py-2 text-xs font-bold text-blushLight w-fit">
+              Đã thuộc: <span id="fc-mastered-count">0</span> / 18
+            </div>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="h-3 rounded-full bg-wineDeep/45 overflow-hidden p-0.5">
+            <div id="fc-progress-bar" class="h-full rounded-full bg-blushLight transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-fc-filter="all" class="fc-filter pill-btn-wine px-3.5 py-1.5 text-xs font-bold cursor-pointer">Tất cả (18)</button>
+            <button data-fc-filter="plural" class="fc-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer">Đếm được số nhiều</button>
+            <button data-fc-filter="uncountable" class="fc-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer">Không đếm được</button>
+            <button data-fc-filter="both" class="fc-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer">Cả hai</button>
+            <button data-fc-filter="singular" class="fc-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer">Số ít</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flashcard grid -->
+      <div id="flashcard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB: BÀI TẬP PHÂN NHÓM (16 THẺ) ==================== -->
+    <section id="tab-sort" class="tab-panel hidden fade-in space-y-5">
+      <div class="rose-panel">
+        <div class="rose-panel-inner p-5 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-blushLight">Bài tập Phân nhóm Lượng từ (16 từ)</h2>
+              <p class="text-xs sm:text-sm text-blushLight/90">Bước 1: Chạm chọn 1 lượng từ ở dưới → Bước 2: Chạm vào hũ phân loại phù hợp.</p>
+            </div>
+            <button id="sort-reset" class="pill-btn px-4 py-2 text-xs font-bold cursor-pointer w-fit">Làm lại bài phân nhóm</button>
+          </div>
+
+          <!-- Word tag pool -->
+          <div id="sort-pool" class="wine-panel p-4 flex flex-wrap gap-2.5 min-h-[76px] items-center">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Instant feedback banner -->
+          <div id="sort-feedback" class="hidden blush-box p-3.5 text-xs sm:text-sm font-semibold fade-in"></div>
+
+          <!-- 3 Sorting Bins -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button type="button" data-bin="plural" class="sort-bin blush-box p-4 text-left flex flex-col justify-between min-h-[175px] hover:border-wineDeep transition cursor-pointer">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-roseCardAlt mb-0.5">Hũ 1</div>
+                <div class="text-base font-extrabold text-wineDeep">Đếm được số nhiều</div>
+                <div class="text-[11px] text-wineDeep/70 mb-3">Countable Plural Nouns</div>
+              </div>
+              <div id="bin-plural" class="flex flex-wrap gap-1.5 min-h-[54px]"></div>
+            </button>
+
+            <button type="button" data-bin="uncountable" class="sort-bin blush-box p-4 text-left flex flex-col justify-between min-h-[175px] hover:border-wineDeep transition cursor-pointer">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-roseCardAlt mb-0.5">Hũ 2</div>
+                <div class="text-base font-extrabold text-wineDeep">Không đếm được</div>
+                <div class="text-[11px] text-wineDeep/70 mb-3">Uncountable Nouns</div>
+              </div>
+              <div id="bin-uncountable" class="flex flex-wrap gap-1.5 min-h-[54px]"></div>
+            </button>
+
+            <button type="button" data-bin="both" class="sort-bin blush-box p-4 text-left flex flex-col justify-between min-h-[175px] hover:border-wineDeep transition cursor-pointer">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-roseCardAlt mb-0.5">Hũ 3</div>
+                <div class="text-base font-extrabold text-wineDeep">Dùng cho cả hai</div>
+                <div class="text-[11px] text-wineDeep/70 mb-3">Plural &amp; Uncountable</div>
+              </div>
+              <div id="bin-both" class="flex flex-wrap gap-1.5 min-h-[54px]"></div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: 50 CÂU TRẮC NGHIỆM ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden fade-in space-y-5">
+      <div class="rose-panel">
+        <div class="rose-panel-inner p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-blushLight">50 Câu Trắc Nghiệm Lượng Từ</h2>
+              <p class="text-xs sm:text-sm text-blushLight/90">Làm đến đâu chấm điểm, phát âm thanh và hiện giải thích tiếng Việt đến đó.</p>
+            </div>
+            <button id="quiz-reset" class="pill-btn px-4 py-2 text-xs font-bold cursor-pointer w-fit">Làm lại toàn bộ</button>
+          </div>
+
+          <!-- Live Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+            <div class="wine-panel py-2.5 px-3">
+              <div class="text-[11px] uppercase tracking-wider text-blushSoft/75">Đã làm</div>
+              <div id="qstat-done" class="text-lg font-extrabold text-blushLight">0 / 50</div>
+            </div>
+            <div class="wine-panel py-2.5 px-3">
+              <div class="text-[11px] uppercase tracking-wider text-emerald-300/90">Đúng</div>
+              <div id="qstat-correct" class="text-lg font-extrabold text-emerald-300">0</div>
+            </div>
+            <div class="wine-panel py-2.5 px-3">
+              <div class="text-[11px] uppercase tracking-wider text-rose-300/90">Sai</div>
+              <div id="qstat-wrong" class="text-lg font-extrabold text-rose-300">0</div>
+            </div>
+            <div class="wine-panel py-2.5 px-3">
+              <div class="text-[11px] uppercase tracking-wider text-blushSoft/75">Tiến độ</div>
+              <div id="qstat-pct" class="text-lg font-extrabold text-blushLight">0%</div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-qfilter="all" class="quiz-filter pill-btn-wine px-3.5 py-1.5 text-xs font-bold cursor-pointer">Tất cả (50)</button>
+            <button data-qfilter="unanswered" class="quiz-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer">Chưa làm</button>
+            <button data-qfilter="wrong" class="quiz-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer">Câu sai</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-blushLight/65 py-4">
+      © 2026 Ngữ Pháp Lượng Từ (Quantifiers) — Dusty Rose Space Edition
+    </footer>
+  </div>
+
+  <script>
+    /* ================================================================
+       1. WEB AUDIO API SOUND EFFECTS
+       ================================================================ */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+      tone(freq, type, delay, dur, vol = 0.12) {
+        if (this.muted) return;
+        try {
+          this.ensureCtx();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        } catch (e) {}
+      },
+      playCorrect() {
+        this.tone(523.25, 'sine', 0, 0.28, 0.13);
+        this.tone(659.25, 'sine', 0.08, 0.30, 0.12);
+        this.tone(783.99, 'triangle', 0.16, 0.34, 0.11);
+        this.tone(1046.5, 'sine', 0.24, 0.45, 0.12);
+      },
+      playWrong() {
+        this.tone(280, 'triangle', 0, 0.22, 0.11);
+        this.tone(220, 'sine', 0.14, 0.30, 0.12);
+      },
+      playFlip() {
+        this.tone(440, 'sine', 0, 0.07, 0.05);
+        this.tone(587.33, 'sine', 0.04, 0.08, 0.04);
+      },
+      playClick() {
+        this.tone(520, 'sine', 0, 0.06, 0.045);
+      }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /* ================================================================
+       2. FLASHCARD DATA (18 CARDS)
+       ================================================================ */
+    const FLASHCARDS = [
+      { id: 1, term: 'many', meaning: 'Nhiều (+)', group: 'plural', groupLabel: 'Đếm được số nhiều', struct: 'many + N(s/es)', ex: 'I have many books on my desk.', vi: 'Tôi có nhiều sách trên bàn.', note: 'Thường dùng trong câu hỏi, phủ định hoặc sau too/so/as.' },
+      { id: 2, term: 'much', meaning: 'Nhiều (+)', group: 'uncountable', groupLabel: 'Không đếm được', struct: 'much + N(không đếm được)', ex: 'There isn’t much milk left.', vi: 'Không còn nhiều sữa nữa.', note: 'M-U-C-H có chữ U (Uncountable).' },
+      { id: 3, term: 'a few', meaning: 'Một ít, đủ dùng (+)', group: 'plural', groupLabel: 'Đếm được số nhiều', struct: 'a few + N(s/es)', ex: 'I have a few close friends.', vi: 'Tôi có một vài người bạn thân.', note: 'Sắc thái tích cực — tuy ít nhưng vẫn đủ.' },
+      { id: 4, term: 'few', meaning: 'Rất ít, hầu như không (-)', group: 'plural', groupLabel: 'Đếm được số nhiều', struct: 'few + N(s/es)', ex: 'Few people attended the meeting.', vi: 'Rất ít người tham gia cuộc họp.', note: 'Sắc thái tiêu cực — không đủ.' },
+      { id: 5, term: 'a little', meaning: 'Một ít, đủ dùng (+)', group: 'uncountable', groupLabel: 'Không đếm được', struct: 'a little + N(không đếm được)', ex: 'We have a little time left.', vi: 'Chúng ta còn một chút thời gian.', note: 'Sắc thái tích cực — đủ để dùng.' },
+      { id: 6, term: 'little', meaning: 'Rất ít, hầu như không (-)', group: 'uncountable', groupLabel: 'Không đếm được', struct: 'little + N(không đếm được)', ex: 'There is little water in the bottle.', vi: 'Hầu như không còn nước trong chai.', note: 'Sắc thái tiêu cực — thiếu hụt.' },
+      { id: 7, term: 'several', meaning: 'Một vài', group: 'plural', groupLabel: 'Đếm được số nhiều', struct: 'several + N(s/es)', ex: 'We saw several dolphins.', vi: 'Chúng tôi thấy một vài con cá heo.', note: 'Nhiều hơn a few nhưng ít hơn many.' },
+      { id: 8, term: 'a lot of / lots of', meaning: 'Nhiều', group: 'both', groupLabel: 'Cả hai loại danh từ', struct: 'a lot of + N(s/es) / N(kđđ)', ex: 'She has a lot of friends / money.', vi: 'Cô ấy có rất nhiều bạn / tiền.', note: 'Rất phổ biến trong câu khẳng định.' },
+      { id: 9, term: 'plenty of', meaning: 'Dồi dào, thừa đủ', group: 'both', groupLabel: 'Cả hai loại danh từ', struct: 'plenty of + N(s/es) / N(kđđ)', ex: 'We have plenty of food.', vi: 'Chúng ta có rất nhiều đồ ăn.', note: 'Nhấn mạnh sự dư dả, thoải mái.' },
+      { id: 10, term: 'some', meaning: 'Một vài, một ít', group: 'both', groupLabel: 'Cả hai loại danh từ', struct: 'some + N(s/es) / N(kđđ)', ex: 'Would you like some tea?', vi: 'Bạn muốn uống chút trà không?', note: 'Dùng trong câu khẳng định và lời mời lịch sự.' },
+      { id: 11, term: 'any', meaning: 'Bất kỳ, chút nào', group: 'both', groupLabel: 'Cả hai loại danh từ', struct: 'any + N(s/es) / N(kđđ)', ex: 'Do you have any questions?', vi: 'Bạn có câu hỏi nào không?', note: 'Dùng phủ định, nghi vấn; khẳng định nghĩa “bất kỳ”.' },
+      { id: 12, term: 'enough', meaning: 'Đủ', group: 'both', groupLabel: 'Cả hai loại danh từ', struct: 'enough + N', ex: 'We don’t have enough chairs.', vi: 'Chúng ta không có đủ ghế.', note: 'Đứng trước danh từ, sau tính từ/trạng từ.' },
+      { id: 13, term: 'most', meaning: 'Hầu hết', group: 'both', groupLabel: 'Cả hai loại danh từ', struct: 'most + N / most of + the N', ex: 'Most students passed the exam.', vi: 'Hầu hết học sinh đều đỗ kỳ thi.', note: 'Không dùng "of" nếu sau đó không có từ hạn định.' },
+      { id: 14, term: 'all', meaning: 'Tất cả', group: 'both', groupLabel: 'Cả hai loại danh từ', struct: 'all + N(s/es) / N(kđđ)', ex: 'All of the money was spent.', vi: 'Toàn bộ số tiền đã được tiêu hết.', note: 'Chia động từ tùy theo danh từ đi sau.' },
+      { id: 15, term: 'each', meaning: 'Mỗi (cá thể)', group: 'singular', groupLabel: 'Đếm được số ít', struct: 'each + N số ít + V số ít', ex: 'Each child received a gift.', vi: 'Mỗi đứa trẻ nhận được một món quà.', note: 'Nhấn mạnh từng cá thể riêng lẻ (≥ 2).' },
+      { id: 16, term: 'every', meaning: 'Mọi (tổng thể)', group: 'singular', groupLabel: 'Đếm được số ít', struct: 'every + N số ít + V số ít', ex: 'Every morning he goes jogging.', vi: 'Mỗi sáng anh ấy đều chạy bộ.', note: 'Nhấn mạnh toàn bộ nhóm (≥ 3).' },
+      { id: 17, term: 'both', meaning: 'Cả hai', group: 'plural', groupLabel: 'Đếm được số nhiều', struct: 'both + N số nhiều + V số nhiều', ex: 'Both of my parents speak English.', vi: 'Cả bố và mẹ tôi đều nói tiếng Anh.', note: 'Chỉ dùng cho đúng 2 đối tượng.' },
+      { id: 18, term: 'neither / either', meaning: 'Không cái nào / Một trong hai', group: 'singular', groupLabel: 'Đếm được số ít', struct: 'neither/either + N số ít + V số ít', ex: 'Neither answer is correct.', vi: 'Không câu trả lời nào đúng cả.', note: 'Dùng cho đúng 2 đối tượng.' }
+    ];
+
+    /* ================================================================
+       3. SORTING EXERCISE DATA (16 ITEMS)
+       ================================================================ */
+    const SORT_ITEMS = [
+      { word: 'many', bin: 'plural', exp: 'many chỉ đi với danh từ đếm được số nhiều (many books).' },
+      { word: 'much', bin: 'uncountable', exp: 'much chỉ đi với danh từ không đếm được (much water).' },
+      { word: 'a few', bin: 'plural', exp: 'a few đi với danh từ đếm được số nhiều (a few friends).' },
+      { word: 'a little', bin: 'uncountable', exp: 'a little đi với danh từ không đếm được (a little sugar).' },
+      { word: 'few', bin: 'plural', exp: 'few đi với danh từ đếm được số nhiều, nghĩa rất ít.' },
+      { word: 'little', bin: 'uncountable', exp: 'little đi với danh từ không đếm được, nghĩa rất ít.' },
+      { word: 'several', bin: 'plural', exp: 'several đi với danh từ đếm được số nhiều (several days).' },
+      { word: 'a great deal of', bin: 'uncountable', exp: 'a great deal of chỉ đi với danh từ không đếm được.' },
+      { word: 'a large number of', bin: 'plural', exp: 'a large number of đi với danh từ đếm được số nhiều.' },
+      { word: 'a lot of', bin: 'both', exp: 'a lot of dùng được cho cả số nhiều và không đếm được.' },
+      { word: 'lots of', bin: 'both', exp: 'lots of tương tự a lot of, dùng được cho cả hai loại.' },
+      { word: 'some', bin: 'both', exp: 'some dùng được cho cả hai loại (some apples / some tea).' },
+      { word: 'any', bin: 'both', exp: 'any dùng được cho cả hai loại trong câu phủ định/hỏi.' },
+      { word: 'plenty of', bin: 'both', exp: 'plenty of (= dồi dào) dùng được cho cả hai loại.' },
+      { word: 'enough', bin: 'both', exp: 'enough (= đủ) dùng được cho cả hai loại danh từ.' },
+      { word: 'most', bin: 'both', exp: 'most (= hầu hết) dùng được cho cả hai loại danh từ.' }
+    ];
+
+    /* ================================================================
+       4. 50 MULTIPLE-CHOICE QUESTIONS
+       ================================================================ */
+    const QUIZ_DATA = [
+      { q: 'How ______ books did you buy at the bookstore yesterday?', opts: ['much', 'many', 'little', 'a little'], ans: 1, exp: '“books” là danh từ đếm được số nhiều nên dùng many.' },
+      { q: 'There isn’t ______ milk left in the refrigerator.', opts: ['many', 'several', 'much', 'a few'], ans: 2, exp: '“milk” không đếm được, câu phủ định nên dùng much.' },
+      { q: 'Would you like ______ coffee while you wait?', opts: ['some', 'any', 'many', 'few'], ans: 0, exp: 'Lời mời lịch sự luôn dùng some.' },
+      { q: 'We have ______ time before the train leaves, so let’s grab a quick snack.', opts: ['little', 'few', 'a little', 'a few'], ans: 2, exp: '“time” không đếm được và mang nghĩa tích cực (đủ để ăn nhẹ) → a little.' },
+      { q: 'Unfortunately, very ______ people attended the lecture because of the heavy rain.', opts: ['a few', 'few', 'a little', 'little'], ans: 1, exp: '“people” đếm được số nhiều, “Unfortunately” báo sắc thái tiêu cực → few.' },
+      { q: 'She doesn’t have ______ experience in teaching young children.', opts: ['many', 'a few', 'much', 'several'], ans: 2, exp: '“experience” (kinh nghiệm) là danh từ không đếm được → much.' },
+      { q: '______ student in the class must submit the assignment by Friday.', opts: ['Every', 'Many', 'Several', 'All'], ans: 0, exp: '“student” là danh từ đếm được số ít → Every.' },
+      { q: 'A number of tourists ______ visiting the ancient temple right now.', opts: ['is', 'are', 'was', 'has'], ans: 1, exp: 'Cấu trúc: A number of + N số nhiều + V số nhiều → are.' },
+      { q: 'The number of cars on the road ______ dramatically every year.', opts: ['increase', 'increasing', 'increases', 'have increased'], ans: 2, exp: 'Cấu trúc: The number of + N số nhiều + V số ít → increases.' },
+      { q: 'Do you have ______ questions about the new project?', opts: ['some', 'any', 'much', 'little'], ans: 1, exp: 'Câu hỏi thông thường dùng any.' },
+      { q: 'He gave me ______ useful advice before my job interview.', opts: ['many', 'a few', 'some', 'several'], ans: 2, exp: '“advice” là danh từ không đếm được, câu khẳng định → some.' },
+      { q: 'There is ______ traffic in the city center during rush hour.', opts: ['a lot of', 'many', 'a few', 'several'], ans: 0, exp: '“traffic” không đếm được, câu khẳng định → a lot of.' },
+      { q: 'I bought ______ apples at the market to make a pie.', opts: ['a little', 'little', 'much', 'a few'], ans: 3, exp: '“apples” đếm được số nhiều, đủ để làm bánh → a few.' },
+      { q: 'Hurry up! We have ______ time to finish this test.', opts: ['little', 'a little', 'few', 'a few'], ans: 0, exp: '“Hurry up!” báo sắc thái thiếu thời gian (tiêu cực) + time không đếm được → little.' },
+      { q: '______ of my parents speak English fluently.', opts: ['Every', 'Both', 'Each', 'Another'], ans: 1, exp: '“parents” (bố mẹ) là 2 người, động từ số nhiều speak → Both.' },
+      { q: 'This shirt doesn’t fit me. Could I try ______ one?', opts: ['other', 'others', 'another', 'the others'], ans: 2, exp: 'another + danh từ số ít (one) = một cái khác chưa xác định.' },
+      { q: 'There aren’t ______ chairs for everyone in the meeting room.', opts: ['enough', 'much', 'little', 'every'], ans: 0, exp: 'enough (= đủ) đứng trước danh từ đếm được số nhiều chairs.' },
+      { q: 'She spent a large ______ of money renovating her old house.', opts: ['number', 'amount', 'few', 'several'], ans: 1, exp: '“money” không đếm được → a large amount of.' },
+      { q: 'We saw ______ dolphins swimming near the boat this morning.', opts: ['much', 'little', 'several', 'a little'], ans: 2, exp: '“dolphins” đếm được số nhiều → several.' },
+      { q: 'How ______ sugar do you want in your tea?', opts: ['many', 'much', 'few', 'a few'], ans: 1, exp: '“sugar” không đếm được → How much.' },
+      { q: '______ answer is correct; please try solving the problem again.', opts: ['Neither', 'Both', 'Many', 'Several'], ans: 0, exp: '“answer” số ít + động từ is → Neither (không câu nào đúng).' },
+      { q: 'Don’t worry, we have ______ food for the whole weekend.', opts: ['many', 'a few', 'plenty of', 'few'], ans: 2, exp: '“food” không đếm được, nghĩa dư dả → plenty of.' },
+      { q: 'I have ______ homework to do tonight, so I can’t go out.', opts: ['too many', 'too much', 'several', 'a few'], ans: 1, exp: '“homework” luôn không đếm được → too much.' },
+      { q: '______ of the students passed the final exam with high scores.', opts: ['Much', 'Most', 'Little', 'Every'], ans: 1, exp: '“students” đếm được số nhiều → Most of the students.' },
+      { q: 'Can I borrow ______ pens? I forgot my pencil case at home.', opts: ['a little', 'little', 'a few', 'much'], ans: 2, exp: '“pens” đếm được số nhiều → a few.' },
+      { q: 'There is ______ information about that topic on the website.', opts: ['many', 'few', 'a great deal of', 'several'], ans: 2, exp: '“information” không đếm được → a great deal of.' },
+      { q: '______ child received a small gift at the end of the party.', opts: ['Each', 'Many', 'Few', 'Both'], ans: 0, exp: '“child” số ít → Each (mỗi cá thể).' },
+      { q: 'She knows ______ English words, so she can’t understand the article.', opts: ['a few', 'few', 'a little', 'little'], ans: 1, exp: '“words” đếm được số nhiều, nghĩa tiêu cực (không hiểu bài) → few.' },
+      { q: 'Are there ______ good restaurants near your office?', opts: ['any', 'much', 'a little', 'little'], ans: 0, exp: 'Câu hỏi thông thường → any.' },
+      { q: 'I have two dogs: one is white and ______ is black.', opts: ['other', 'another', 'the other', 'others'], ans: 2, exp: 'Trong 2 con: one ... the other (con còn lại).' },
+      { q: 'There is ______ furniture in the new apartment; we need to buy a sofa.', opts: ['few', 'a few', 'many', 'little'], ans: 3, exp: '“furniture” không đếm được, nghĩa thiếu thốn → little.' },
+      { q: 'You can choose ______ seat you like in the back row.', opts: ['any', 'many', 'few', 'much'], ans: 0, exp: 'any trong câu khẳng định mang nghĩa “bất kỳ”.' },
+      { q: 'My brother has ______ friends in Hanoi because he moved there recently.', opts: ['little', 'a little', 'few', 'much'], ans: 2, exp: '“friends” đếm được số nhiều, mới chuyển tới nên rất ít → few.' },
+      { q: 'We need ______ eggs to bake a big birthday cake.', opts: ['much', 'several', 'a little', 'little'], ans: 1, exp: '“eggs” đếm được số nhiều → several.' },
+      { q: '______ of the money was spent on charity.', opts: ['Many', 'Several', 'A few', 'All'], ans: 3, exp: '“money” không đếm được → All of the money.' },
+      { q: 'He drank ______ water after running five kilometers.', opts: ['lots of', 'many', 'few', 'a few'], ans: 0, exp: '“water” không đếm được, câu khẳng định → lots of.' },
+      { q: 'Only ______ luggage is allowed on this budget flight.', opts: ['a few', 'few', 'a little', 'many'], ans: 2, exp: '“luggage” luôn không đếm được → a little.' },
+      { q: 'I haven’t seen ______ rain like this for years.', opts: ['many', 'much', 'a few', 'several'], ans: 1, exp: '“rain” không đếm được, câu phủ định → much.' },
+      { q: 'There are ______ mistakes in your essay; please check it again.', opts: ['a great deal of', 'much', 'a number of', 'a little'], ans: 2, exp: '“mistakes” đếm được số nhiều → a number of.' },
+      { q: '______ people think that learning a new language is easy.', opts: ['Little', 'Much', 'Every', 'Few'], ans: 3, exp: '“people” đếm được số nhiều → Few people (rất ít người nghĩ thế).' },
+      { q: 'Could I have ______ more soup, please? It’s delicious.', opts: ['some', 'any', 'many', 'a few'], ans: 0, exp: 'Lời đề nghị/yêu cầu lịch sự → some.' },
+      { q: '______ side of the river has a walking path.', opts: ['Both', 'Either', 'Many', 'All'], ans: 1, exp: '“side” số ít + động từ has → Either (mỗi/bất kỳ bên nào trong 2 bên).' },
+      { q: 'They didn’t buy ______ new equipment for the lab.', opts: ['many', 'any', 'a few', 'several'], ans: 1, exp: '“equipment” không đếm được, câu phủ định → any.' },
+      { q: 'I have ______ patience left for his excuses.', opts: ['no', 'none', 'any', 'few'], ans: 0, exp: 'no đứng trực tiếp trước danh từ (no patience).' },
+      { q: '______ of us wanted to leave the party early.', opts: ['No', 'None', 'Every', 'Much'], ans: 1, exp: 'None of + đại từ số nhiều (us).' },
+      { q: 'She bought ______ books on history and ______ on science.', opts: ['some / other', 'some / others', 'any / another', 'much / others'], ans: 1, exp: 'some books ... others (những quyển khác, thay cho other books).' },
+      { q: 'There are ______ news reports about the storm today.', opts: ['much', 'a little', 'many', 'little'], ans: 2, exp: 'Danh từ chính là “reports” (đếm được số nhiều) → many.' },
+      { q: 'Wait a minute! I just need ______ bit of help with this box.', opts: ['a', 'some', 'few', 'many'], ans: 0, exp: 'Cụm cố định: a bit of + N không đếm được.' },
+      { q: '______ morning he goes jogging in the park before work.', opts: ['All', 'Many', 'Every', 'Several'], ans: 2, exp: '“morning” số ít → Every morning.' },
+      { q: 'We have ______ reasons to celebrate our team’s success.', opts: ['much', 'little', 'a little', 'lots of'], ans: 3, exp: '“reasons” đếm được số nhiều → lots of.' }
+    ];
+
+    /* ================================================================
+       5. APP STATE
+       ================================================================ */
+    const state = {
+      activeTab: 'home',
+      searchQuery: '',
+      fcFilter: 'all',
+      fcMastered: new Set(),
+      fcFlipped: new Set(),
+      selectedSortWord: null,
+      sortedWords: {}, // word -> bin
+      quizAnswers: {},
+      quizFilter: 'all'
+    };
+
+    function updateGlobalStats() {
+      const fcDone = state.fcMastered.size;
+      const sortDone = Object.keys(state.sortedWords).length;
+      let qDone = 0, qCorrect = 0, qWrong = 0;
+      Object.entries(state.quizAnswers).forEach(([idx, oIdx]) => {
+        qDone++;
+        if (QUIZ_DATA[idx].ans === oIdx) qCorrect++;
+        else qWrong++;
+      });
+
+      document.getElementById('hero-stat-fc').textContent = `Flashcard: ${fcDone}/${FLASHCARDS.length}`;
+      document.getElementById('hero-stat-sort').textContent = `Phân nhóm: ${sortDone}/${SORT_ITEMS.length}`;
+      document.getElementById('hero-stat-quiz').textContent = `Trắc nghiệm: ${qDone}/${QUIZ_DATA.length}`;
+
+      document.getElementById('fc-mastered-count').textContent = fcDone;
+      document.getElementById('fc-progress-bar').style.width = `${Math.round((fcDone / FLASHCARDS.length) * 100)}%`;
+
+      document.getElementById('qstat-done').textContent = `${qDone} / ${QUIZ_DATA.length}`;
+      document.getElementById('qstat-correct').textContent = qCorrect;
+      document.getElementById('qstat-wrong').textContent = qWrong;
+      document.getElementById('qstat-pct').textContent = `${Math.round((qDone / QUIZ_DATA.length) * 100)}%`;
+    }
+
+    /* ================================================================
+       6. NAVIGATION & SEARCH
+       ================================================================ */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.icon-nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `tab-${tab}`);
+      });
+      SoundFX.playClick();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.icon-nav-btn').forEach(b => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+    document.querySelectorAll('[data-goto]').forEach(b => {
+      b.addEventListener('click', () => switchTab(b.dataset.goto));
+    });
+
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      SoundFX.muted = !SoundFX.muted;
+      document.getElementById('sound-on-icon').classList.toggle('hidden', SoundFX.muted);
+      document.getElementById('sound-off-icon').classList.toggle('hidden', !SoundFX.muted);
+      document.getElementById('sound-label').textContent = SoundFX.muted ? 'Âm thanh: Tắt' : 'Âm thanh: Bật';
+      if (!SoundFX.muted) SoundFX.playClick();
+      showToast(SoundFX.muted ? 'Đã tắt âm thanh' : 'Đã bật âm thanh');
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value.trim().toLowerCase();
+      if (state.searchQuery && state.activeTab === 'home') {
+        switchTab('flashcards');
+      }
+      renderFlashcards();
+    });
+
+    /* ================================================================
+       7. RENDER FLASHCARDS (18 3D CARDS)
+       ================================================================ */
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcard-grid');
+      grid.innerHTML = '';
+
+      const filtered = FLASHCARDS.filter(card => {
+        const matchGroup = state.fcFilter === 'all' || card.group === state.fcFilter;
+        const matchSearch = !state.searchQuery ||
+          card.term.toLowerCase().includes(state.searchQuery) ||
+          card.meaning.toLowerCase().includes(state.searchQuery) ||
+          card.groupLabel.toLowerCase().includes(state.searchQuery);
+        return matchGroup && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full rose-panel"><div class="rose-panel-inner p-8 text-center text-blushLight font-semibold">Không tìm thấy thẻ Flashcard phù hợp.</div></div>`;
+        return;
+      }
+
+      filtered.forEach(card => {
+        const isFlipped = state.fcFlipped.has(card.id);
+        const isMastered = state.fcMastered.has(card.id);
+
+        const scene = document.createElement('div');
+        scene.className = `flashcard-scene h-[250px] cursor-pointer ${isFlipped ? 'is-flipped' : ''}`;
+        scene.innerHTML = `
+          <div class="flashcard-inner">
+            <!-- Front -->
+            <div class="flashcard-face blush-box p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-roseCard/30 text-wineDeep">${card.groupLabel}</span>
+                ${isMastered ? '<span class="text-xs font-extrabold text-emerald-700">✓ Đã thuộc</span>' : '<span class="text-[10px] text-wineDeep/60 font-semibold">Chạm để lật</span>'}
+              </div>
+              <div class="text-center my-auto">
+                <div class="font-display text-3xl sm:text-4xl font-bold text-wineDeep tracking-wide">${card.term}</div>
+                <div class="text-xs sm:text-sm font-semibold text-roseCardAlt mt-1.5">${card.meaning}</div>
+              </div>
+              <div class="text-center text-[11px] font-medium text-wineDeep/60">Mặt trước · ${card.id}/18</div>
+            </div>
+
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back wine-panel p-5 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold text-blushLight">${card.term}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-roseCard/40 text-blushLight">${card.groupLabel}</span>
+                </div>
+                <div class="text-xs text-blushSoft/90"><strong>Cấu trúc:</strong> ${card.struct}</div>
+                <div class="text-xs text-white bg-white/10 rounded-xl p-2 mt-1">
+                  <div class="italic">“${card.ex}”</div>
+                  <div class="text-[11px] text-blushSoft/80 mt-0.5">${card.vi}</div>
+                </div>
+                <div class="text-[11px] text-blushSoft/85"><strong>Lưu ý:</strong> ${card.note}</div>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <button type="button" data-master="${card.id}" class="btn-master px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${isMastered ? 'bg-emerald-500 text-white' : 'bg-blushLight text-wineDeep hover:bg-white'}">
+                  ${isMastered ? '✓ Đã thuộc' : 'Đánh dấu đã thuộc'}
+                </button>
+                <span class="text-[10px] text-blushSoft/60">Chạm để quay lại</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        scene.addEventListener('click', (e) => {
+          if (e.target.closest('.btn-master')) {
+            e.stopPropagation();
+            if (state.fcMastered.has(card.id)) state.fcMastered.delete(card.id);
+            else state.fcMastered.add(card.id);
+            SoundFX.playCorrect();
+            updateGlobalStats();
+            renderFlashcards();
+            return;
+          }
+          if (state.fcFlipped.has(card.id)) state.fcFlipped.delete(card.id);
+          else state.fcFlipped.add(card.id);
+          SoundFX.playFlip();
+          scene.classList.toggle('is-flipped');
+        });
+
+        grid.appendChild(scene);
+      });
+    }
+
+    document.querySelectorAll('.fc-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.fcFilter = btn.dataset.fcFilter;
+        document.querySelectorAll('.fc-filter').forEach(b => {
+          b.className = 'fc-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer';
+        });
+        btn.className = 'fc-filter pill-btn-wine px-3.5 py-1.5 text-xs font-bold cursor-pointer';
+        SoundFX.playClick();
+        renderFlashcards();
+      });
+    });
+
+    /* ================================================================
+       8. RENDER SORTING EXERCISE (16 ITEMS)
+       ================================================================ */
+    function renderSortExercise() {
+      const pool = document.getElementById('sort-pool');
+      const binPlural = document.getElementById('bin-plural');
+      const binUncount = document.getElementById('bin-uncountable');
+      const binBoth = document.getElementById('bin-both');
+
+      pool.innerHTML = '';
+      binPlural.innerHTML = '';
+      binUncount.innerHTML = '';
+      binBoth.innerHTML = '';
+
+      let remaining = 0;
+      SORT_ITEMS.forEach(item => {
+        const assignedBin = state.sortedWords[item.word];
+        if (!assignedBin) {
+          remaining++;
+          const isSelected = state.selectedSortWord === item.word;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${isSelected ? 'bg-blushLight text-wineDeep scale-105 ring-2 ring-white shadow-lg' : 'bg-roseCard/85 text-blushLight hover:bg-roseCard border border-blushLight/40'}`;
+          btn.textContent = item.word;
+          btn.addEventListener('click', () => {
+            state.selectedSortWord = item.word;
+            SoundFX.playClick();
+            renderSortExercise();
+          });
+          pool.appendChild(btn);
+        } else {
+          const badge = document.createElement('span');
+          badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-wineDeep text-blushLight shadow-sm';
+          badge.textContent = item.word;
+          if (assignedBin === 'plural') binPlural.appendChild(badge);
+          if (assignedBin === 'uncountable') binUncount.appendChild(badge);
+          if (assignedBin === 'both') binBoth.appendChild(badge);
+        }
+      });
+
+      if (remaining === 0) {
+        pool.innerHTML = `<span class="text-sm font-bold text-emerald-300">Tuyệt vời! Bạn đã phân loại chính xác cả 16/16 lượng từ!</span>`;
+      }
+    }
+
+    document.querySelectorAll('.sort-bin').forEach(binEl => {
+      binEl.addEventListener('click', () => {
+        if (!state.selectedSortWord) {
+          showToast('Hãy chạm chọn 1 lượng từ ở khung trên trước nhé!');
+          return;
+        }
+        const targetBin = binEl.dataset.bin;
+        const item = SORT_ITEMS.find(i => i.word === state.selectedSortWord);
+        const fb = document.getElementById('sort-feedback');
+        fb.classList.remove('hidden');
+
+        if (item.bin === targetBin) {
+          state.sortedWords[item.word] = targetBin;
+          state.selectedSortWord = null;
+          SoundFX.playCorrect();
+          fb.className = 'blush-box p-3.5 text-xs sm:text-sm font-semibold fade-in border-emerald-500';
+          fb.innerHTML = `<span class="text-emerald-800">✓ Chính xác! <strong>${item.word}</strong> — ${item.exp}</span>`;
+        } else {
+          SoundFX.playWrong();
+          fb.className = 'blush-box p-3.5 text-xs sm:text-sm font-semibold fade-in border-rose-500';
+          fb.innerHTML = `<span class="text-rose-800">✗ Chưa đúng! Gợi ý cho <strong>${item.word}</strong>: ${item.exp}</span>`;
+        }
+        updateGlobalStats();
+        renderSortExercise();
+      });
+    });
+
+    document.getElementById('sort-reset').addEventListener('click', () => {
+      state.sortedWords = {};
+      state.selectedSortWord = null;
+      document.getElementById('sort-feedback').classList.add('hidden');
+      SoundFX.playClick();
+      updateGlobalStats();
+      renderSortExercise();
+      showToast('Đã đặt lại bài tập phân nhóm');
+    });
+
+    /* ================================================================
+       9. RENDER 50 MULTIPLE-CHOICE QUESTIONS
+       ================================================================ */
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      let shown = 0;
+      QUIZ_DATA.forEach((item, idx) => {
+        const chosen = state.quizAnswers[idx];
+        const answered = chosen !== undefined;
+        const isCorrect = answered && chosen === item.ans;
+
+        if (state.quizFilter === 'unanswered' && answered) return;
+        if (state.quizFilter === 'wrong' && (!answered || isCorrect)) return;
+        shown++;
+
+        const card = document.createElement('div');
+        card.className = 'rose-panel';
+
+        let optsHtml = '';
+        item.opts.forEach((opt, oIdx) => {
+          let cls = 'bg-blushLight/90 text-wineDeep hover:bg-white cursor-pointer border-transparent';
+          if (answered) {
+            if (oIdx === item.ans) {
+              cls = 'bg-emerald-600 text-white border-emerald-200 font-bold cursor-default';
+            } else if (oIdx === chosen) {
+              cls = 'bg-rose-700 text-white border-rose-200 font-bold cursor-default';
+            } else {
+              cls = 'bg-blushLight/45 text-wineDeep/60 cursor-default border-transparent';
+            }
+          }
+          optsHtml += `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" ${answered ? 'disabled' : ''} class="quiz-opt text-left px-4 py-2.5 rounded-2xl border-2 text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition shadow-sm ${cls}">
+              <span class="w-6 h-6 rounded-full bg-wineDeep/15 flex items-center justify-center text-xs font-extrabold shrink-0">${LETTERS[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="rose-panel-inner p-4 sm:p-6 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-sm sm:text-base font-extrabold text-wineDeep leading-snug">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-wineDeep text-blushLight text-xs mr-1.5">Câu ${idx + 1}</span>
+                ${item.q}
+              </h3>
+              ${answered ? (isCorrect
+                ? '<span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-700 text-white">Đúng</span>'
+                : '<span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-800 text-white">Sai</span>')
+                : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optsHtml}
+            </div>
+
+            ${answered ? `
+              <div class="blush-box p-3.5 text-xs sm:text-sm fade-in">
+                <strong class="${isCorrect ? 'text-emerald-800' : 'text-rose-800'} block mb-0.5">
+                  ${isCorrect ? '✓ Chính xác!' : `✗ Đáp án đúng: ${LETTERS[item.ans]}. ${item.opts[item.ans]}`}
+                </strong>
+                <span class="text-wineDeep"><strong>Giải thích:</strong> ${item.exp}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (shown === 0) {
+        container.innerHTML = `<div class="rose-panel"><div class="rose-panel-inner p-8 text-center text-blushLight font-semibold">Không có câu hỏi nào trong bộ lọc này.</div></div>`;
+      }
+
+      container.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          if (state.quizAnswers[qIdx] !== undefined) return;
+          state.quizAnswers[qIdx] = oIdx;
+          if (oIdx === QUIZ_DATA[qIdx].ans) SoundFX.playCorrect();
+          else SoundFX.playWrong();
+          updateGlobalStats();
+          renderQuiz();
+        });
+      });
+    }
+
+    document.querySelectorAll('.quiz-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quizFilter = btn.dataset.qfilter;
+        document.querySelectorAll('.quiz-filter').forEach(b => {
+          b.className = 'quiz-filter pill-btn px-3.5 py-1.5 text-xs font-bold cursor-pointer';
+        });
+        btn.className = 'quiz-filter pill-btn-wine px-3.5 py-1.5 text-xs font-bold cursor-pointer';
+        SoundFX.playClick();
+        renderQuiz();
+      });
+    });
+
+    document.getElementById('quiz-reset').addEventListener('click', () => {
+      state.quizAnswers = {};
+      state.quizFilter = 'all';
+      updateGlobalStats();
+      renderQuiz();
+      SoundFX.playClick();
+      showToast('Đã đặt lại 50 câu trắc nghiệm');
+    });
+
+    /* ================================================================
+       10. INITIALIZE
+       ================================================================ */
+    renderFlashcards();
+    renderSortExercise();
+    renderQuiz();
+    updateGlobalStats();
+  </script>
+</body>
+</html>
